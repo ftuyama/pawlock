@@ -5,17 +5,40 @@ renova e fecha quando ela vence.
 
 ## Ligação
 
+![circuito da ligação](../docs/circuito.svg)
+
 | ESP32 | Onde |
 |---|---|
-| GPIO 13 | sinal do servo (laranja/branco) |
-| GPIO 27 | buzzer ativo (+) |
-| GND | GND comum: ESP32 + fonte + servo |
+| 5V | servo V+ (vermelho) |
+| GND | servo GND (marrom) + buzzer GND + capacitor − |
+| GPIO 13 | sinal do servo (laranja) |
+| 3V3 | buzzer VCC |
+| GPIO 27 | buzzer I/O |
 
-- O servo **não** vai no 5 V do ESP32. Use a fonte de 5 V / 2 A e ligue os GNDs.
-- 1000 µF entre V+ e GND do servo, o mais perto dele possível: o MG996R dá
-  picos de 2 A e derruba o ESP32 sem isso.
+- O servo **não** vai no 3V3. O V+ sai do pino **5V**, que é o mesmo 5 V do
+  carregador USB (5 V / 2 A), não o regulador da placa.
+- 1000 µF entre V+ e GND do servo, o mais perto do conector dele possível: o
+  MG996R dá picos de 2 A e derruba o ESP32 sem isso.
 - Buzzer **ativo** (aquele de 3 pinos que apita com HIGH). Passivo não apita com
   `digitalWrite`.
+- Se o ESP32 reiniciar quando o servo mexe, aí sim separe a alimentação do servo
+  com uma fonte 5 V própria — falha real, não prevenção.
+
+## Montagem
+
+Com o carregador fora da tomada:
+
+1. Separe os jumpers: três macho-fêmea para o servo, três fêmea-fêmea para o
+   buzzer.
+2. Servo: marrom → GND, vermelho → 5V, laranja → GPIO 13.
+3. Capacitor: solde a perna longa (+) no V+ e a curta (−) no GND, o mais perto
+   possível do conector do servo. Isole com termorretrátil. Sem ferro, use uma
+   protoboard.
+4. Buzzer: VCC → 3V3, GND → GND, I/O → GPIO 27.
+5. Confira no multímetro que 5V não dá curto com GND.
+6. Ligue o carregador e meça: 5V ≈ 5 V entre 5V e GND, 3V3 ≈ 3,3 V.
+7. Grave o firmware e teste `open`/`close` com o servo solto. Só depois prenda o
+   servo na tampa e calibre `ANGLE_CLOSED` e `ANGLE_OPEN`.
 
 ## Gravar
 

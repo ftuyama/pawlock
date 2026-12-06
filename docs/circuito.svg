@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 790" width="1040" height="790" role="img" aria-labelledby="title desc">
+  <title id="title">Pawlock: circuito e ligação</title>
+  <desc id="desc">Carregador 5 V / 2 A no micro USB do ESP32. Servo MG996R com capacitor de 1000 µF: V+ no pino 5V, GND comum, sinal no GPIO 13. Buzzer ativo: VCC no 3V3, I/O no GPIO 27, GND comum.</desc>
+
+  <rect width="1040" height="790" fill="#ffffff"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+
+    <!-- cabeçalho -->
+    <text x="48" y="40" font-size="10.5" font-weight="600" letter-spacing="1.6" fill="#9aa3af">CIRCUITO · LIGAÇÃO</text>
+    <line x1="48" y1="54" x2="992" y2="54" stroke="#eceef2" stroke-width="1"/>
+    <text x="48" y="82" font-size="11.5" fill="#8b95a5">O celular fica fora do circuito: conversa com o ESP32 por Wi-Fi. Os fios são jumpers macho-fêmea.</text>
+
+    <!-- 01 · carregador -->
+    <g>
+      <rect x="48" y="150" width="180" height="120" rx="12" fill="#ffffff" stroke="#eaedf2" stroke-width="1"/>
+      <text x="68" y="184" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#b9c1cc">01</text>
+      <text x="90" y="184" font-size="14" font-weight="600" fill="#111827">Carregador</text>
+      <text x="68" y="208" font-size="12" fill="#374151">5 V / 2 A</text>
+      <text x="68" y="226" font-size="10.5" fill="#9aa3af">o do celular</text>
+    </g>
+
+    <!-- aviso do capacitor -->
+    <g>
+      <rect x="48" y="282" width="272" height="92" rx="10" fill="#fff7ed" stroke="#fed7aa" stroke-width="1"/>
+      <text x="66" y="306" font-size="11" font-weight="600" fill="#9a3412">O servo puxa 2 A de pico</text>
+      <text x="66" y="326" font-size="10.5" fill="#b45309">1000 µF no conector do servo,</text>
+      <text x="66" y="344" font-size="10.5" fill="#b45309">o mais perto possível.</text>
+      <text x="66" y="362" font-size="10.5" fill="#b45309">O servo nunca no 3V3.</text>
+    </g>
+
+    <!-- 04 · buzzer -->
+    <g>
+      <rect x="120" y="390" width="180" height="120" rx="12" fill="#ffffff" stroke="#eaedf2" stroke-width="1"/>
+      <text x="138" y="416" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#b9c1cc">04</text>
+      <text x="160" y="416" font-size="13" font-weight="600" fill="#111827">Buzzer ativo</text>
+      <text x="160" y="434" font-size="10" fill="#9aa3af">módulo de 3 pinos</text>
+      <rect x="146" y="462" width="10" height="16" fill="#cbd5e1"/>
+      <polygon points="156,462 170,452 170,488 156,478" fill="#cbd5e1"/>
+      <path d="M176,458 Q184,470 176,482" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
+      <path d="M181,452 Q192,470 181,488" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
+    </g>
+
+    <!-- 02 · esp32 -->
+    <g>
+      <rect x="380" y="90" width="230" height="430" rx="12" fill="#f7f9fc" stroke="#1f2937" stroke-width="1.4"/>
+      <text x="398" y="130" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#b9c1cc">02</text>
+      <text x="420" y="130" font-size="16" font-weight="600" fill="#111827">ESP32</text>
+      <text x="398" y="150" font-size="10.5" fill="#7b8494">DevKit WROOM-32</text>
+      <text x="398" y="300" font-size="9.5" fill="#9aa3af">o pino 5V é o 5 V do USB,</text>
+      <text x="398" y="316" font-size="9.5" fill="#9aa3af">não o regulador 3,3 V.</text>
+
+      <!-- etiquetas dos pinos -->
+      <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#374151">
+        <text x="598" y="164" text-anchor="end">5V</text>
+        <text x="598" y="204" text-anchor="end">GND</text>
+        <text x="598" y="244" text-anchor="end">GPIO 13</text>
+        <text x="392" y="344">3V3</text>
+        <text x="392" y="384">GPIO 27</text>
+        <text x="392" y="494">GND</text>
+      </g>
+    </g>
+
+    <!-- 03 · servo -->
+    <g>
+      <rect x="740" y="110" width="230" height="150" rx="12" fill="#ffffff" stroke="#eaedf2" stroke-width="1"/>
+      <text x="758" y="134" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#b9c1cc">03</text>
+      <text x="780" y="134" font-size="13" font-weight="600" fill="#111827">Servo MG996R</text>
+
+      <rect x="820" y="170" width="130" height="70" rx="8" fill="#eef1f5" stroke="#c2c9d4" stroke-width="1.2"/>
+      <circle cx="900" cy="170" r="9" fill="#ffffff" stroke="#b9c1cc" stroke-width="1.5"/>
+      <circle cx="900" cy="170" r="2" fill="#b9c1cc"/>
+      <path d="M900,161 V146 H860" fill="none" stroke="#9aa3af" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="860" cy="146" r="3" fill="#9aa3af"/>
+      <text x="835" y="230" font-size="9.5" fill="#9aa3af">gira a tampa</text>
+
+      <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#374151">
+        <text x="756" y="164">V+</text>
+        <text x="756" y="204">GND</text>
+        <text x="756" y="244">sinal</text>
+      </g>
+    </g>
+
+    <!-- fios -->
+    <g fill="none" stroke-linecap="round">
+      <path d="M242,210 H366" stroke="#1f2937" stroke-width="3.5"/>
+      <path d="M620,160 H726" stroke="#dc2626" stroke-width="2.5"/>
+      <path d="M620,200 H726" stroke="#374151" stroke-width="2.5"/>
+      <path d="M620,240 H726" stroke="#ea580c" stroke-width="2.5"/>
+      <path d="M366,340 H330 V420 H314" stroke="#2563eb" stroke-width="2"/>
+      <path d="M366,380 H350 V455 H314" stroke="#16a34a" stroke-width="2"/>
+      <path d="M366,490 H314" stroke="#374151" stroke-width="2"/>
+    </g>
+
+    <!-- capacitor 1000 µF -->
+    <g>
+      <path d="M690,160 V174" fill="none" stroke="#111827" stroke-width="2"/>
+      <line x1="672" y1="174" x2="708" y2="174" stroke="#111827" stroke-width="2"/>
+      <path d="M672,186 Q690,194 708,186" fill="none" stroke="#111827" stroke-width="2"/>
+      <path d="M690,186 V200" fill="none" stroke="#111827" stroke-width="2"/>
+      <text x="714" y="171" font-size="10" fill="#dc2626">+</text>
+      <text x="690" y="122" font-size="9.5" fill="#7b8494" text-anchor="middle">1000 µF 25 V</text>
+      <text x="690" y="107" font-size="9" fill="#b9c1cc" text-anchor="middle">perto do servo</text>
+    </g>
+
+    <!-- conectores e pinos -->
+    <g fill="#1f2937">
+      <rect x="228" y="201" width="14" height="18" rx="2"/>
+      <rect x="366" y="200" width="14" height="20" rx="2"/>
+      <rect x="606" y="154" width="14" height="12" rx="2"/>
+      <rect x="606" y="194" width="14" height="12" rx="2"/>
+      <rect x="606" y="234" width="14" height="12" rx="2"/>
+      <rect x="366" y="334" width="14" height="12" rx="2"/>
+      <rect x="366" y="374" width="14" height="12" rx="2"/>
+      <rect x="366" y="484" width="14" height="12" rx="2"/>
+      <rect x="300" y="414" width="14" height="12" rx="2"/>
+      <rect x="300" y="449" width="14" height="12" rx="2"/>
+      <rect x="300" y="484" width="14" height="12" rx="2"/>
+      <rect x="726" y="154" width="14" height="12" rx="2"/>
+      <rect x="726" y="194" width="14" height="12" rx="2"/>
+      <rect x="726" y="234" width="14" height="12" rx="2"/>
+    </g>
+
+    <!-- nós do capacitor -->
+    <circle cx="690" cy="160" r="3.5" fill="#dc2626"/>
+    <circle cx="690" cy="200" r="3.5" fill="#374151"/>
+
+    <!-- rótulos dos pinos do buzzer -->
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#374151" text-anchor="end">
+      <text x="292" y="424">VCC</text>
+      <text x="292" y="459">I/O</text>
+      <text x="292" y="494">GND</text>
+    </g>
+
+    <!-- notas de alimentação -->
+    <text x="48" y="524" font-size="10.5" fill="#8b95a5">Alimentação: carregador 5 V / 2 A no micro USB do ESP32.</text>
+    <text x="48" y="542" font-size="10.5" fill="#8b95a5">Todos os GND são o mesmo ponto. Vermelho do servo é V+, marrom é GND, laranja é sinal.</text>
+
+    <!-- tabela de ligações -->
+    <g>
+      <rect x="48" y="560" width="944" height="180" rx="12" fill="#ffffff" stroke="#eaedf2" stroke-width="1"/>
+
+      <g font-size="9.5" font-weight="600" letter-spacing="1.2" fill="#9aa3af">
+        <text x="72" y="584">ESP32</text>
+        <text x="190" y="584">COMPONENTE</text>
+        <text x="430" y="584">FIO</text>
+        <text x="610" y="584">OBSERVAÇÃO</text>
+      </g>
+      <line x1="72" y1="594" x2="968" y2="594" stroke="#f1f3f6" stroke-width="1"/>
+
+      <g font-size="11" fill="#111827">
+        <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="#111827">
+          <text x="72" y="618">5V</text>
+          <text x="72" y="640">GND</text>
+          <text x="72" y="662">GPIO 13</text>
+          <text x="72" y="684">3V3</text>
+          <text x="72" y="706">GPIO 27</text>
+          <text x="72" y="728">GND</text>
+        </g>
+        <g fill="#c3cad4">
+          <text x="168" y="618">→</text>
+          <text x="168" y="640">→</text>
+          <text x="168" y="662">→</text>
+          <text x="168" y="684">→</text>
+          <text x="168" y="706">→</text>
+          <text x="168" y="728">→</text>
+        </g>
+        <g>
+          <text x="190" y="618">servo V+</text>
+          <text x="190" y="640">servo GND</text>
+          <text x="190" y="662">servo sinal</text>
+          <text x="190" y="684">buzzer VCC</text>
+          <text x="190" y="706">buzzer I/O</text>
+          <text x="190" y="728">buzzer GND</text>
+        </g>
+        <g fill="#7b8494">
+          <text x="430" y="618">vermelho</text>
+          <text x="430" y="640">marrom</text>
+          <text x="430" y="662">laranja</text>
+          <text x="430" y="684">jumper</text>
+          <text x="430" y="706">jumper</text>
+          <text x="430" y="728">jumper</text>
+        </g>
+        <g font-size="10.5" fill="#9aa3af">
+          <text x="610" y="618">com o + do capacitor</text>
+          <text x="610" y="640">com o − do capacitor</text>
+          <text x="610" y="662">PWM que gira a tampa</text>
+          <text x="610" y="684">3,3 V; o buzzer apita com HIGH</text>
+          <text x="610" y="706">HIGH = apita</text>
+          <text x="610" y="728">o mesmo GND do servo</text>
+        </g>
+      </g>
+    </g>
+
+    <text x="48" y="768" font-size="10" fill="#9aa3af">Monte e confira tudo com o carregador desligado. Sem energia, o servo solta e a tampa cai fechada.</text>
+  </g>
+</svg>
