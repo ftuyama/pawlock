@@ -56,19 +56,25 @@ class Tracker {
         }
     }
 
-    /** Quadrado central do recorte, reduzido ao tamanho de exemplo. */
+    /**
+     * Corpo inteiro, com 10% de margem. O quadrado central cortava patas e
+     * cabeça justamente quando a gata estava longe — que é quando o padrão de
+     * cor (o que distingue as três) está todo dentro da caixa.
+     */
     private fun thumb(frame: Bitmap, box: RectF): Bitmap? {
-        val left = box.left.toInt().coerceIn(0, frame.width - 1)
-        val top = box.top.toInt().coerceIn(0, frame.height - 1)
-        val right = box.right.toInt().coerceIn(left + 1, frame.width)
-        val bottom = box.bottom.toInt().coerceIn(top + 1, frame.height)
+        val marginX = (box.width() * Config.CROP_MARGIN).toInt()
+        val marginY = (box.height() * Config.CROP_MARGIN).toInt()
 
-        val side = min(right - left, bottom - top)
-        if (side < 16) return null
+        val left = (box.left.toInt() - marginX).coerceIn(0, frame.width - 1)
+        val top = (box.top.toInt() - marginY).coerceIn(0, frame.height - 1)
+        val right = (box.right.toInt() + marginX).coerceIn(left + 1, frame.width)
+        val bottom = (box.bottom.toInt() + marginY).coerceIn(top + 1, frame.height)
 
-        val square = Bitmap.createBitmap(frame, left + (right - left - side) / 2, top + (bottom - top - side) / 2, side, side)
-        val scaled = Bitmap.createScaledBitmap(square, Config.EXAMPLE_SIZE, Config.EXAMPLE_SIZE, true)
-        if (scaled !== square) square.recycle()
+        if (right - left < 16 || bottom - top < 16) return null
+
+        val crop = Bitmap.createBitmap(frame, left, top, right - left, bottom - top)
+        val scaled = Bitmap.createScaledBitmap(crop, Config.EXAMPLE_SIZE, Config.EXAMPLE_SIZE, true)
+        if (scaled !== crop) crop.recycle()
         return scaled
     }
 

@@ -27,7 +27,8 @@ object Config {
 
     /** Recortes guardados por toque e lado da miniatura salva. */
     const val EXAMPLES_PER_NAME = 15
-    const val EXAMPLE_SIZE = 96
+    const val EXAMPLE_SIZE = 128
+    const val CROP_MARGIN = 0.10f
 
     /** Recalcular identidade a cada N frames (o detector roda em todos). */
     const val EMBED_EVERY = 3
@@ -37,4 +38,7 @@ object Config {
 
     /** Teste de bancada: quanto tempo o botão segura a tampa aberta. */
     const val MANUAL_MS = 60_000L
+
+    /** Tela cheia + modo quiosque quando o S9 é device owner (ver README). */
+    const val KIOSK = true
 }
