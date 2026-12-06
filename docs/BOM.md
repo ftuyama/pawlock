@@ -18,30 +18,31 @@ Preços de dez/2026. Carrinhos montados nas duas lojas.
 - **Fonte:** o carregador de celular 5 V / 2 A que você já tem.
 - **Caixa, tampa, dobradiça, tigela, espuma da borda e suporte do celular:** o
   que tiver em casa.
-- **LED e fusível:** opcionais.
+- **Fusível:** opcional. **LEDs de estado:** verde = aberto, vermelho = fechado.
 
 ## Faltou na lista
 
 Três coisas que a montagem precisa e o carrinho não tem:
 
-1. **3 jumpers fêmea-fêmea para o buzzer.** O macho-fêmea só serve no servo:
-   fêmea no pino do ESP32, macho no conector fêmea do servo. O buzzer padrão tem
-   pino macho, e macho não entra em macho. Pacote de 10: ~R$ 5–10. Se o módulo
-   vier com cabo fêmea-fêmea, não precisa.
-2. **Como prender o capacitor.** Ele vem com duas pernas soltas, sem terminal.
-   O mais barato é soldar a perna longa (+) no fio V+ do servo, a curta (−) no
-   GND, o mais perto do conector possível, e isolar com termorretrátil.
-3. **Ferro de solda e estanho**, se não tiver. Além do capacitor, muitos DevKits
-   e módulos de buzzer vêm com a barra de pinos solta. Sem ferro, compre o ESP32
-   com os pinos já soldados (ou peça para soldar).
+1. **Protoboard 400 pontos.** É nela que o capacitor entra nos trilhos de 5 V e
+   GND, sem solda. O ESP32 e o buzzer espetam direto.
+2. **3 jumpers macho-macho.** O servo tem conector fêmea; os macho-macho ligam
+   ele à protoboard.
+3. **2 LEDs 5 mm** (verde e vermelho) e **2 resistores de 220 Ω**. Cada LED
+   precisa do resistor em série; sem ele queima nos 3,3 V. Verde aceso = aberto,
+   vermelho aceso = fechado.
 
-Sem ferro de solda, a alternativa é uma **mini protoboard 400 pontos** (~R$ 15)
-e 3 jumpers macho-macho para o servo; o capacitor e o resto encaixam nela.
+Os 3 jumpers fêmea-fêmea só seriam necessários na montagem sem placa (buzzer
+direto no ESP32); com a protoboard, o buzzer usa macho-fêmea. Ficam de reserva.
+
+**Sem solda:** ferro e estanho saíram do carrinho. O capacitor e o servo vão
+direto na placa.
 
 **Cabo:** o micro USB precisa ser de **dados**, não só de carga. Cabo de carga
 não grava o firmware.
 
-**Total real:** some ~R$ 10–15 aos R$ 104–175 (ou o ferro, se faltar).
+**Total real:** a MakerHero ficou em 12 itens / R$ 138,38 (R$ 142,31 no Pix com
+frete J&T). A Usinainfo ficou em 12 itens / R$ 220,47 (≈R$ 208,90 no Pix).
 
 ## Por que cada item
 

@@ -13,8 +13,10 @@ ela é o mesmo que não haver ela.
 - [ ] Se passar de 1%, voltar ao fechado por padrão (a linha antiga está no
       histórico do git, commit anterior ao `04f055e`)
 
-Consequência nos contadores: `abriria p/ errada` agora só conta quando a tampa
-fica **1 s ou mais** aberta com gata bloqueada na frente. Antes contava um frame.
+Consequência nos contadores: `abriria p/ errada` conta quando **você nomeia como
+bloqueada uma caixa que o app mostrou como `?`** e ela já estava ali há 1 s ou
+mais. É o único jeito de medir o recall: o app não sabe que era a Ferinha até
+você dizer. Antes o contador dependia da própria decisão e nunca incrementava.
 
 ## Agora — bloqueado por dados
 

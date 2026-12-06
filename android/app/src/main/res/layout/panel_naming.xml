@@ -2,21 +2,40 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="#F2111111"
+    android:background="@drawable/bg_sheet"
     android:orientation="vertical"
-    android:padding="16dp">
+    android:paddingStart="20dp"
+    android:paddingTop="10dp"
+    android:paddingEnd="20dp"
+    android:paddingBottom="20dp">
+
+    <View
+        android:layout_width="40dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="16dp"
+        android:background="@color/stroke" />
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:fontFamily="sans-serif-medium"
         android:text="@string/quem_e"
-        android:textColor="#FFFFFF"
-        android:textSize="18sp" />
+        android:textColor="@color/text"
+        android:textSize="20sp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:text="@string/toque_para_nomear"
+        android:textColor="@color/muted"
+        android:textSize="13sp" />
 
     <HorizontalScrollView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="14dp"
         android:scrollbars="none">
 
         <LinearLayout
@@ -30,7 +49,7 @@
         android:id="@+id/new_row"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="12dp"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:visibility="gone">
@@ -38,25 +57,30 @@
         <EditText
             android:id="@+id/input"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="48dp"
             android:layout_weight="1"
+            android:background="@drawable/bg_input"
             android:hint="@string/nome"
             android:inputType="textPersonName"
-            android:textColor="#FFFFFF"
-            android:textColorHint="#888888" />
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:textColor="@color/text"
+            android:textColorHint="@color/muted" />
 
         <Button
             android:id="@+id/create"
+            style="@style/Widget.Pawlock.Button"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
             android:text="@string/criar" />
     </LinearLayout>
 
     <Button
         android:id="@+id/cancel"
+        style="@style/Widget.Pawlock.Button.Ghost"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="?android:attr/selectableItemBackground"
-        android:text="@string/cancelar"
-        android:textColor="#AAAAAA" />
+        android:layout_marginTop="8dp"
+        android:text="@string/cancelar" />
 </LinearLayout>

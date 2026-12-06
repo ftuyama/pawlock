@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Debug é instalado por adb, não pela Play Store. "testOnly" é o que permite
+     desfazer o device owner com `dpm remove-active-admin` (tools/kiosk.sh off):
+     sem isso, só fábrica tira o quiosque. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application android:testOnly="true" />
+</manifest>

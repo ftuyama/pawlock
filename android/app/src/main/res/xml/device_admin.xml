@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- O que o app precisa poder fazer sendo dono do aparelho. Nada de política:
+     só o direito de prender a tela no modo quiosque. -->
+<device-admin xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-policies />
+</device-admin>

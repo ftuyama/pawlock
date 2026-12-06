@@ -13,6 +13,8 @@
 // ---------------- pinos ----------------
 const uint8_t SERVO_PIN = 13;
 const uint8_t BUZZER_PIN = 27;  // buzzer ativo: HIGH apita
+const uint8_t LED_RED_PIN = 25;    // fechado
+const uint8_t LED_GREEN_PIN = 26;  // aberto
 
 // ---------------- ajustes ----------------
 const char *AP_SSID = "pawlock";
@@ -104,6 +106,15 @@ void buzzer(bool on) {
 
 void blink(unsigned long now, unsigned long halfPeriod) {
   buzzer((now / halfPeriod) % 2 == 0);
+}
+
+// ---------------- leds ----------------
+
+// Verde aberto, vermelho fechado. Durante o movimento, a cor do destino.
+void leds() {
+  bool open = state == OPEN || state == OPENING || state == FORCED_OPEN;
+  digitalWrite(LED_GREEN_PIN, open ? HIGH : LOW);
+  digitalWrite(LED_RED_PIN, open ? LOW : HIGH);
 }
 
 // ---------------- máquina de estados ----------------
@@ -240,10 +251,14 @@ void setup() {
   pinMode(BUZZER_PIN, OUTPUT);
   buzzer(false);
 
+  pinMode(LED_RED_PIN, OUTPUT);
+  pinMode(LED_GREEN_PIN, OUTPUT);
+
   servoAttach();
   servoWrite(ANGLE_CLOSED);
   state = CLOSED;
   closedSince = millis();
+  leds();
 
   WiFi.mode(WIFI_AP);
   WiFi.softAP(AP_SSID, AP_PASS);
@@ -259,4 +274,5 @@ void setup() {
 void loop() {
   server.handleClient();
   update();
+  leds();
 }

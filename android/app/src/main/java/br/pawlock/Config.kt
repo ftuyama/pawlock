@@ -30,8 +30,21 @@ object Config {
     const val EXAMPLE_SIZE = 128
     const val CROP_MARGIN = 0.10f
 
+    /** Teto de exemplos por gata no disco, e similaridade que conta como duplicata. */
+    const val EXAMPLES_MAX_PER_CAT = 60
+    const val DEDUP_SCORE = 0.97f
+
     /** Recalcular identidade a cada N frames (o detector roda em todos). */
     const val EMBED_EVERY = 3
+
+    /** Se o último recorte não reconhece, tenta este tanto de recortes antigos. */
+    const val IDENTITY_OLD_CROPS = 2
+
+    /** Distância entre esses recortes, em frames (o rastro guarda 15). */
+    const val IDENTITY_CROP_STRIDE = 5
+
+    /** Leituras ruins seguidas que uma gata bloqueada aguenta antes de virar `?`. */
+    const val IDENTITY_MISSES = 3
 
     /** Fase 0: sem servo, só registra o que faria. */
     const val VIRTUAL_LID = true
@@ -41,6 +54,9 @@ object Config {
 
     /** Tampa aberta com gata bloqueada por esse tempo conta como falso-positivo. */
     const val FALSE_OPEN_MS = 1000L
+
+    /** Sem frame novo por esse tempo, a câmera morreu: para de renovar a concessão. */
+    const val FRAME_STALE_MS = 1500L
 
     /** Tela cheia + modo quiosque quando o S9 é device owner (ver README). */
     const val KIOSK = true

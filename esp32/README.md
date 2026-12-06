@@ -14,6 +14,8 @@ renova e fecha quando ela vence.
 | GPIO 13 | sinal do servo (laranja) |
 | 3V3 | buzzer VCC |
 | GPIO 27 | buzzer I/O |
+| GPIO 25 | LED vermelho (fechado), via 220 Ω |
+| GPIO 26 | LED verde (aberto), via 220 Ω |
 
 - O servo **não** vai no 3V3. O V+ sai do pino **5V**, que é o mesmo 5 V do
   carregador USB (5 V / 2 A), não o regulador da placa.
@@ -21,6 +23,8 @@ renova e fecha quando ela vence.
   MG996R dá picos de 2 A e derruba o ESP32 sem isso.
 - Buzzer **ativo** (aquele de 3 pinos que apita com HIGH). Passivo não apita com
   `digitalWrite`.
+- LEDs 5 mm: perna longa (anodo) → resistor de 220 Ω → GPIO; perna curta (catodo)
+  → GND. Verde aceso = aberto, vermelho aceso = fechado.
 - Se o ESP32 reiniciar quando o servo mexe, aí sim separe a alimentação do servo
   com uma fonte 5 V própria — falha real, não prevenção.
 
@@ -28,17 +32,22 @@ renova e fecha quando ela vence.
 
 Com o carregador fora da tomada:
 
-1. Separe os jumpers: três macho-fêmea para o servo, três fêmea-fêmea para o
-   buzzer.
-2. Servo: marrom → GND, vermelho → 5V, laranja → GPIO 13.
-3. Capacitor: solde a perna longa (+) no V+ e a curta (−) no GND, o mais perto
-   possível do conector do servo. Isole com termorretrátil. Sem ferro, use uma
-   protoboard.
-4. Buzzer: VCC → 3V3, GND → GND, I/O → GPIO 27.
-5. Confira no multímetro que 5V não dá curto com GND.
-6. Ligue o carregador e meça: 5V ≈ 5 V entre 5V e GND, 3V3 ≈ 3,3 V.
-7. Grave o firmware e teste `open`/`close` com o servo solto. Só depois prenda o
+1. Encaixe o ESP32 na protoboard, atravessando o canal central.
+2. Servo: três jumpers macho-macho. Marrom → GND, vermelho → 5V, laranja →
+   GPIO 13.
+3. Capacitor: perna longa (+) no trilho de 5V, curta (−) no GND, o mais perto
+   possível do servo.
+4. Buzzer: encaixe os três pinos na placa — VCC → 3V3, GND → GND, I/O →
+   GPIO 27.
+5. LEDs: GPIO 25 → 220 Ω → LED vermelho → GND; GPIO 26 → 220 Ω → LED verde →
+   GND. Perna longa no resistor.
+6. Confira no multímetro que 5V não dá curto com GND.
+7. Ligue o carregador e meça: 5V ≈ 5 V entre 5V e GND, 3V3 ≈ 3,3 V.
+8. Grave o firmware e teste `open`/`close` com o servo solto. Só depois prenda o
    servo na tampa e calibre `ANGLE_CLOSED` e `ANGLE_OPEN`.
+
+Sem protoboard: servo com macho-fêmea, buzzer com fêmea-fêmea, e solde o
+capacitor nos fios do servo (perna longa no V+). Os LEDs entram do mesmo jeito.
 
 ## Gravar
 

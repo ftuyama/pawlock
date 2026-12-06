@@ -17,11 +17,18 @@ class Track(val id: Long) {
     var score: Float = 0f
     var ambiguous: Boolean = false
     var counted: Boolean = false
-    var flagged: Boolean = false
 
-    /** Quando este rastro foi reconhecido como bloqueado. 0 = não está bloqueado. */
-    var blockedSince: Long = 0L
+    /** Primeiro frame em que este rastro apareceu. */
+    var firstSeen: Long = 0L
+
+    /** Recortes recentes. O laço da câmera trima enquanto a tela pode nomear. */
     val crops = ArrayDeque<Bitmap>()
+
+    /** Segura o nome entre leituras de identidade. */
+    val identity = IdentityLatch(Config.IDENTITY_MISSES)
+
+    /** Usa a lista com o rastro travado: um recorte não é reciclado durante a nomeação. */
+    fun <T> withCrops(block: (List<Bitmap>) -> T): T = synchronized(this) { block(crops.toList()) }
 }
 
 /** Associa detecções a rastros por sobreposição e guarda os últimos recortes. */
@@ -30,6 +37,7 @@ class Tracker {
     private var nextId = 1L
     private val tracks = mutableListOf<Track>()
 
+    @Synchronized
     fun update(frame: Bitmap, detections: List<Detection>, now: Long): List<Track> {
         val free = tracks.toMutableList()
 
@@ -45,17 +53,35 @@ class Tracker {
             move(track, detection, frame, now)
         }
 
-        tracks.removeAll { now - it.lastSeen > Config.TRACK_TTL_MS }
+        val dead = tracks.filter { now - it.lastSeen > Config.TRACK_TTL_MS }
+        tracks.removeAll(dead)
+        dead.forEach { track -> synchronized(track) {
+            track.crops.forEach { it.recycle() }
+            track.crops.clear()
+        } }
         return tracks.toList()
+    }
+
+    /** Recicla tudo ao fechar. Sem isso os bitmaps ficam até o processo morrer. */
+    @Synchronized
+    fun clear() {
+        for (track in tracks) synchronized(track) {
+            track.crops.forEach { it.recycle() }
+            track.crops.clear()
+        }
+        tracks.clear()
     }
 
     private fun move(track: Track, detection: Detection, frame: Bitmap, now: Long) {
         track.box = detection.box
         track.confidence = detection.confidence
         track.lastSeen = now
-        thumb(frame, detection.box)?.let {
-            track.crops.addLast(it)
-            while (track.crops.size > Config.EXAMPLES_PER_NAME) track.crops.removeFirst()
+        if (track.firstSeen == 0L) track.firstSeen = now
+        synchronized(track) {
+            thumb(frame, detection.box)?.let {
+                track.crops.addLast(it)
+                while (track.crops.size > Config.EXAMPLES_PER_NAME) track.crops.removeFirst().recycle()
+            }
         }
     }
 

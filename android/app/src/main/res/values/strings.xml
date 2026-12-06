@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name">Pawlock</string>
     <string name="quem_e">Quem é?</string>
+    <string name="toque_para_nomear">Toque num nome para guardar esta visita.</string>
     <string name="nova_gata">+ nova</string>
     <string name="criar">Criar</string>
     <string name="cancelar">Cancelar</string>
