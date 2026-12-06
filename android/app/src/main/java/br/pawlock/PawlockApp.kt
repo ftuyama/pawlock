@@ -6,8 +6,11 @@ import br.pawlock.data.Stats
 import br.pawlock.vision.Embedder
 import java.io.File
 
-/** Galeria e contadores são únicos: as duas telas enxergam o mesmo estado. */
+/** Galeria, contadores e extrator de vetores são únicos: as duas telas veem o mesmo estado. */
 class PawlockApp : Application() {
+
+    lateinit var embedder: Embedder
+        private set
 
     lateinit var gallery: Gallery
         private set
@@ -17,7 +20,8 @@ class PawlockApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
-        gallery = Gallery(File(filesDir, "galeria"), Embedder(this)).also { it.load { } }
+        embedder = Embedder(this)
+        gallery = Gallery(File(filesDir, "galeria"), embedder).also { it.load { } }
         stats = Stats(File(filesDir, "fase0.txt")).also { it.load() }
     }
 }

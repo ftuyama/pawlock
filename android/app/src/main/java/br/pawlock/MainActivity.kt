@@ -94,7 +94,7 @@ class MainActivity : ComponentActivity() {
         ui.postDelayed(leaseTick, Config.LEASE_RENEW_MS)
     }
 
-    override fun onRequestPermissionsResult(code: Int, permissions: Array<out String>, results: IntArray) {
+    override fun onRequestPermissionsResult(code: Int, permissions: Array<String>, results: IntArray) {
         super.onRequestPermissionsResult(code, permissions, results)
         if (results.firstOrNull() == PackageManager.PERMISSION_GRANTED) startCamera()
         else status.text = "sem permissão de câmera"

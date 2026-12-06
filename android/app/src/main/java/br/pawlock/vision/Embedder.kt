@@ -3,30 +3,27 @@ package br.pawlock.vision
 import android.content.Context
 import android.graphics.Bitmap
 import br.pawlock.Config
-import org.tensorflow.lite.support.image.TensorImage
-import org.tensorflow.lite.task.core.BaseOptions
-import org.tensorflow.lite.task.vision.embedder.ImageEmbedder
-import kotlin.math.sqrt
+import com.google.mediapipe.framework.image.BitmapImageBuilder
+import com.google.mediapipe.tasks.core.BaseOptions
+import com.google.mediapipe.tasks.vision.core.RunningMode
+import com.google.mediapipe.tasks.vision.imageembedder.ImageEmbedder as MediaPipeEmbedder
 
 /** Transforma um recorte de gato num vetor L2-normalizado. */
 class Embedder(context: Context) {
 
-    private val embedder: ImageEmbedder = ImageEmbedder.createFromFileAndOptions(
+    private val embedder = MediaPipeEmbedder.createFromOptions(
         context,
-        Config.EMBEDDER_MODEL,
-        ImageEmbedder.ImageEmbedderOptions.builder()
-            .setBaseOptions(BaseOptions.builder().setNumThreads(2).build())
+        MediaPipeEmbedder.ImageEmbedderOptions.builder()
+            .setBaseOptions(BaseOptions.builder().setModelAssetPath(Config.EMBEDDER_MODEL).build())
+            .setRunningMode(RunningMode.IMAGE)
+            .setL2Normalize(true)
             .build(),
     )
 
     @Synchronized
     fun embed(crop: Bitmap): FloatArray {
-        val vector = embedder.embed(TensorImage.fromBitmap(crop)).embedding
-        var norm = 0f
-        for (x in vector) norm += x * x
-        norm = sqrt(norm).coerceAtLeast(1e-6f)
-        for (i in vector.indices) vector[i] /= norm
-        return vector
+        val result = embedder.embed(BitmapImageBuilder(crop).build())
+        return result.embeddingResult().embeddings().first().floatEmbedding()
     }
 
     fun close() = embedder.close()

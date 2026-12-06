@@ -7,25 +7,37 @@ fecha é o ESP32 quando a concessão vence.
 
 ```sh
 ./tools/fetch_models.sh          # baixa os 2 .tflite para assets/
-gradle wrapper --gradle-version 8.7
 ./gradlew assembleDebug
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-Android Studio também serve: abra esta pasta e rode. Precisa de JDK 17.
+O wrapper do Gradle está no repositório (Gradle 8.7, AGP 8.5.2). Precisa de JDK 17
+e do SDK Android em `ANDROID_HOME` ou em `local.properties`:
 
-O wrapper (`gradlew`) não está no repositório; o comando acima gera.
+```properties
+sdk.dir=/caminho/para/o/sdk
+```
+
+```sh
+sdkmanager "platforms;android-34" "build-tools;34.0.0"
+```
+
+Android Studio também serve: abra esta pasta e rode.
 
 ## Os dois modelos
 
 | Arquivo | O quê | Tamanho |
 |---|---|---|
 | `efficientdet-lite0.tflite` | detector de gato (COCO) | ~4,4 MB |
-| `mobilenet_v3_small_100_224_embedder.tflite` | extrator de embedding | ~6 MB |
+| `mobilenet_v3_small_100_224_embedder.tflite` | extrator de embedding | ~3,9 MB |
 
-Vêm do TFLite Task Library. Se o `curl` der 403, baixe pela página do modelo no
-[tfhub.dev](https://tfhub.dev) e ponha o arquivo em `app/src/main/assets/` com
-o mesmo nome.
+Vêm do bucket do MediaPipe (`mediapipe-models`), porque os arquivos originais do
+TFLite Task Library ficaram privados.
+
+O app usa a API do MediaPipe (`com.google.mediapipe:tasks-vision`), não a Task
+Library antiga: o modelo do MediaPipe tem 2 saídas e a Task Library exige 4
+(`Mobile SSD models are expected to have exactly 4 outputs, found 2` — esse foi
+o crash da primeira versão instalada no S9).
 
 Sem treino: a identidade de cada gata é uma galeria de exemplos salvos em
 `filesDir/galeria/<nome>/`. Nomear no app adiciona exemplos; apagar na Galeria
@@ -74,5 +86,5 @@ então o ESP32 continua sendo quem fecha quando a concessão vence.
 - Roda com a tela acesa (não há serviço em foreground ainda). Se a tela apagar,
   a câmera para e o ESP32 fecha por TTL — que é o comportamento seguro.
 - Só câmera traseira, retrato, 640×480.
-- `tensorflow-lite-task-vision:0.4.4` é a última versão do Task Library; a
-  migração para LiteRT fica para quando houver motivo.
+- O detector roda a ~7 fps no S9 (Snapdragon 845) a 640×480. Se precisar de mais,
+  baixe a resolução da análise antes de trocar de modelo.

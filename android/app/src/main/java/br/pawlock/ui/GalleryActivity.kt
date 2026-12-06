@@ -97,7 +97,7 @@ class GalleryActivity : ComponentActivity() {
         cat.dir.listFiles { file -> file.name.endsWith(".jpg") }
             ?.take(12)
             ?.forEach { file ->
-                strip.addView(ImageView(context).apply {
+                strip.addView(ImageView(this@GalleryActivity).apply {
                     setImageBitmap(BitmapFactory.decodeFile(file.path))
                     scaleType = ImageView.ScaleType.CENTER_CROP
                     layoutParams = LinearLayout.LayoutParams(dp(56), dp(56)).apply { marginEnd = dp(4) }

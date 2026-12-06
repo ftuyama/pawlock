@@ -4,28 +4,30 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.RectF
 import br.pawlock.Config
-import org.tensorflow.lite.support.image.TensorImage
-import org.tensorflow.lite.task.core.BaseOptions
-import org.tensorflow.lite.task.vision.detector.ObjectDetector
+import com.google.mediapipe.framework.image.BitmapImageBuilder
+import com.google.mediapipe.tasks.core.BaseOptions
+import com.google.mediapipe.tasks.vision.core.RunningMode
+import com.google.mediapipe.tasks.vision.objectdetector.ObjectDetector as MediaPipeDetector
 
 /** Acha gato (classe `cat` do COCO). Não sabe qual gata é — só onde está. */
 class Detector(context: Context) {
 
-    private val detector: ObjectDetector = ObjectDetector.createFromFileAndOptions(
+    private val detector = MediaPipeDetector.createFromOptions(
         context,
-        Config.DETECTOR_MODEL,
-        ObjectDetector.ObjectDetectorOptions.builder()
-            .setBaseOptions(BaseOptions.builder().setNumThreads(4).build())
+        MediaPipeDetector.ObjectDetectorOptions.builder()
+            .setBaseOptions(BaseOptions.builder().setModelAssetPath(Config.DETECTOR_MODEL).build())
+            .setRunningMode(RunningMode.IMAGE)
             .setScoreThreshold(Config.DETECT_SCORE)
             .setMaxResults(3)
             .build(),
     )
 
     fun detect(frame: Bitmap): List<Detection> {
-        val image = TensorImage.fromBitmap(frame)
-        return detector.detect(image).mapNotNull { result ->
-            val cat = result.categories.firstOrNull { it.label == CAT_LABEL } ?: return@mapNotNull null
-            Detection(RectF(result.boundingBox), cat.score)
+        val image = BitmapImageBuilder(frame).build()
+        return detector.detect(image).detections().mapNotNull { found ->
+            val cat = found.categories().firstOrNull { it.categoryName() == CAT_LABEL }
+                ?: return@mapNotNull null
+            Detection(RectF(found.boundingBox()), cat.score())
         }
     }
 
