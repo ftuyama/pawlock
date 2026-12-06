@@ -1,0 +1,6 @@
+Os modelos que o app carrega ficam aqui. Baixe com:
+
+    ./tools/fetch_models.sh
+
+- efficientdet-lite0.tflite
+- mobilenet_v3_small_100_224_embedder.tflite

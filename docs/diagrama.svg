@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 600" width="1040" height="600" role="img" aria-labelledby="title desc">
+  <title id="title">Pawlock: sistema e mecânica</title>
+  <desc id="desc">À esquerda, o fluxo celular, ESP32, servo e tampa. À direita, a vista lateral da caixa com a tampa fechada e aberta no eixo do servo.</desc>
+  <defs>
+    <marker id="accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="soft" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#93c5fd"/>
+    </marker>
+    <marker id="muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c3cad4"/>
+    </marker>
+    <linearGradient id="beam" x1="912" y1="124" x2="700" y2="506" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2563eb" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#2563eb" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1040" height="600" fill="#ffffff"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+
+    <!-- cabeçalhos -->
+    <text x="48" y="40" font-size="10.5" font-weight="600" letter-spacing="1.6" fill="#9aa3af">SISTEMA</text>
+    <line x1="48" y1="54" x2="340" y2="54" stroke="#eceef2" stroke-width="1"/>
+    <text x="420" y="40" font-size="10.5" font-weight="600" letter-spacing="1.6" fill="#9aa3af">MECÂNICA · VISTA LATERAL</text>
+    <line x1="420" y1="54" x2="992" y2="54" stroke="#eceef2" stroke-width="1"/>
+
+    <!-- divisor -->
+    <line x1="380" y1="24" x2="380" y2="556" stroke="#f1f3f6" stroke-width="1"/>
+
+    <!-- coluna 1: componentes -->
+    <g>
+      <rect x="48" y="120" width="292" height="60" rx="12" fill="#ffffff" stroke="#eaedf2" stroke-width="1"/>
+      <text x="68" y="155" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#b9c1cc">01</text>
+      <text x="92" y="147" font-size="14" font-weight="600" fill="#111827">Galaxy S9</text>
+      <text x="92" y="165" font-size="11" fill="#7b8494">câmera · modelo · decisão</text>
+    </g>
+    <line x1="194" y1="188" x2="194" y2="204" stroke="#2563eb" stroke-width="1.5" marker-end="url(#accent)"/>
+    <text x="206" y="200" font-size="10" fill="#9aa3af">Wi-Fi · lease 3 s</text>
+
+    <g>
+      <rect x="48" y="214" width="292" height="60" rx="12" fill="#ffffff" stroke="#eaedf2" stroke-width="1"/>
+      <text x="68" y="249" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#b9c1cc">02</text>
+      <text x="92" y="241" font-size="14" font-weight="600" fill="#111827">ESP32</text>
+      <text x="92" y="259" font-size="11" fill="#7b8494">estado · servo · softAP</text>
+    </g>
+    <line x1="194" y1="282" x2="194" y2="298" stroke="#2563eb" stroke-width="1.5" marker-end="url(#accent)"/>
+    <text x="206" y="294" font-size="10" fill="#9aa3af">PWM</text>
+
+    <g>
+      <rect x="48" y="308" width="292" height="60" rx="12" fill="#ffffff" stroke="#eaedf2" stroke-width="1"/>
+      <text x="68" y="343" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#b9c1cc">03</text>
+      <text x="92" y="335" font-size="14" font-weight="600" fill="#111827">Servo MG996R</text>
+      <text x="92" y="353" font-size="11" fill="#7b8494">gira a tampa no eixo</text>
+    </g>
+    <line x1="194" y1="376" x2="194" y2="392" stroke="#2563eb" stroke-width="1.5" marker-end="url(#accent)"/>
+    <text x="206" y="388" font-size="10" fill="#9aa3af">eixo</text>
+
+    <g>
+      <rect x="48" y="402" width="292" height="60" rx="12" fill="#ffffff" stroke="#eaedf2" stroke-width="1"/>
+      <text x="68" y="437" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#b9c1cc">04</text>
+      <text x="92" y="429" font-size="14" font-weight="600" fill="#111827">Tampa</text>
+      <text x="92" y="447" font-size="11" fill="#7b8494">cobre a tigela</text>
+    </g>
+
+    <!-- fatos de segurança -->
+    <line x1="48" y1="486" x2="340" y2="486" stroke="#f1f3f6" stroke-width="1"/>
+    <circle cx="54" cy="509" r="2.5" fill="#bfdbfe"/>
+    <text x="68" y="513" font-size="10.5" fill="#8b95a5">sem energia → tampa cai fechada</text>
+    <circle cx="54" cy="533" r="2.5" fill="#bfdbfe"/>
+    <text x="68" y="537" font-size="10.5" fill="#8b95a5">sem lease por 3 s → fecha</text>
+
+    <!-- coluna 2: desenho -->
+    <g>
+      <!-- cone da câmera -->
+      <polygon points="912,124 648,506 752,506" fill="url(#beam)"/>
+
+      <!-- sombra e piso -->
+      <ellipse cx="700" cy="530" rx="180" ry="6" fill="#f2f4f8"/>
+      <line x1="470" y1="528" x2="980" y2="528" stroke="#e3e7ee" stroke-width="1.5"/>
+
+      <!-- caixa -->
+      <path d="M545,400 L545,512 Q545,528 561,528 L834,528 Q850,528 850,512 L850,400"
+            fill="none" stroke="#1f2937" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+
+      <!-- tigela -->
+      <path d="M646,500 C646,520 664,526 700,526 C736,526 754,520 754,500"
+            fill="#ffffff" stroke="#aab2bf" stroke-width="1.5"/>
+      <ellipse cx="700" cy="500" rx="54" ry="11" fill="#ffffff" stroke="#aab2bf" stroke-width="1.5"/>
+      <ellipse cx="700" cy="500" rx="42" ry="8" fill="#eef1f5"/>
+      <circle cx="684" cy="498" r="2.4" fill="#c8ced8"/>
+      <circle cx="697" cy="496" r="2.4" fill="#c8ced8"/>
+      <circle cx="710" cy="499" r="2.4" fill="#c8ced8"/>
+      <circle cx="721" cy="497" r="2.4" fill="#c8ced8"/>
+
+      <!-- servo -->
+      <rect x="502" y="408" width="42" height="30" rx="8" fill="#f7f9fc" stroke="#b9c1cc" stroke-width="1.2"/>
+      <text x="523" y="456" font-size="10" fill="#9aa3af" text-anchor="middle">servo</text>
+
+      <!-- tampa aberta -->
+      <line x1="545" y1="400" x2="500" y2="90" stroke="#2563eb" stroke-width="3.5" stroke-dasharray="7 7" stroke-linecap="round" opacity="0.85"/>
+      <text x="496" y="124" font-size="10.5" fill="#2563eb" text-anchor="end">aberta</text>
+
+      <!-- arco de rotação -->
+      <path d="M617,400 A72,72 0 0 0 534.7,328.8" fill="none" stroke="#c9d8f2" stroke-width="2" marker-end="url(#soft)"/>
+
+      <!-- tampa fechada + ressalto -->
+      <line x1="545" y1="400" x2="858" y2="400" stroke="#1f2937" stroke-width="7" stroke-linecap="round"/>
+      <line x1="858" y1="400" x2="858" y2="386" stroke="#1f2937" stroke-width="6" stroke-linecap="round"/>
+      <text x="700" y="386" font-size="10.5" fill="#9aa3af" text-anchor="middle">fechada</text>
+      <line x1="858" y1="386" x2="906" y2="362" stroke="#ccd2dc" stroke-width="1"/>
+      <text x="912" y="366" font-size="10" fill="#7b8494">ressalto 10 mm</text>
+
+      <!-- dobradiça -->
+      <circle cx="545" cy="400" r="6" fill="#ffffff" stroke="#2563eb" stroke-width="2.5"/>
+
+      <!-- celular -->
+      <rect x="880" y="92" width="64" height="116" rx="14" fill="#111827"/>
+      <rect x="886" y="98" width="52" height="104" rx="9" fill="#1e293b"/>
+      <circle cx="912" cy="118" r="9" fill="none" stroke="#334155" stroke-width="1.5"/>
+      <circle cx="912" cy="118" r="6" fill="#60a5fa"/>
+      <text x="912" y="228" font-size="10" fill="#9aa3af" text-anchor="middle">Galaxy S9</text>
+
+      <!-- gata -->
+      <ellipse cx="952" cy="516" rx="13" ry="9" fill="#aeb6c2"/>
+      <circle cx="938" cy="501" r="4" fill="#aeb6c2"/>
+      <circle cx="947" cy="495" r="4.2" fill="#aeb6c2"/>
+      <circle cx="957" cy="495" r="4.2" fill="#aeb6c2"/>
+      <circle cx="966" cy="501" r="4" fill="#aeb6c2"/>
+      <line x1="936" y1="510" x2="880" y2="466" stroke="#cfd5de" stroke-width="1.5" stroke-dasharray="4 5" marker-end="url(#muted)"/>
+      <text x="952" y="556" font-size="10" fill="#9aa3af" text-anchor="middle">gata</text>
+    </g>
+
+    <!-- legenda -->
+    <text x="420" y="570" font-size="10.5" fill="#8b95a5">O servo gira a tampa no eixo. Sem energia, a tampa cai fechada.</text>
+    <text x="420" y="588" font-size="10.5" fill="#8b95a5">Ressalto frontal de 10 mm: a gata não levanta a tampa com o focinho.</text>
+  </g>
+</svg>

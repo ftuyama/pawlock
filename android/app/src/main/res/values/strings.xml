@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Pawlock</string>
+    <string name="quem_e">Quem é?</string>
+    <string name="nova_gata">+ nova</string>
+    <string name="criar">Criar</string>
+    <string name="cancelar">Cancelar</string>
+    <string name="nome">nome</string>
+    <string name="galeria">Galeria</string>
+    <string name="servo_abrir">Servo: abrir (teste)</string>
+    <string name="servo_fechar">Servo: fechar (teste)</string>
+    <string name="voltar">Voltar</string>
+    <string name="pode_abrir">pode abrir</string>
+    <string name="apagar">apagar</string>
+</resources>
