@@ -28,6 +28,7 @@ import br.pawlock.lid.LidClient
 import br.pawlock.ui.GalleryActivity
 import br.pawlock.ui.NamingPanel
 import br.pawlock.ui.OverlayView
+import br.pawlock.ui.enterKiosk
 import br.pawlock.vision.Detector
 import br.pawlock.vision.Track
 import br.pawlock.vision.Tracker
@@ -69,6 +70,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        if (Config.KIOSK) enterKiosk()
 
         previewView = findViewById(R.id.preview)
         overlay = findViewById(R.id.overlay)
@@ -140,7 +142,9 @@ class MainActivity : ComponentActivity() {
         if (frames % Config.EMBED_EVERY == 0) identify(found)
         tracks = found
 
-        lidOpen = found.any { it.name != null && app.gallery.authorized(it.name!!) && !it.ambiguous }
+        // Aberto por padrão: a tigela só fecha com uma gata bloqueada reconhecida.
+        // O preço é que "não reconheci a Ferinha" agora significa tigela aberta.
+        lidOpen = found.none { it.name != null && !app.gallery.authorized(it.name!!) }
         countVisits(found)
 
         val boxes = found.map {
@@ -180,12 +184,22 @@ class MainActivity : ComponentActivity() {
 
     /** Portão da fase 0: cada rastro identificado conta uma visita. */
     private fun countVisits(tracks: List<Track>) {
+        val now = SystemClock.elapsedRealtime()
         for (track in tracks) {
             if (!track.counted && track.name != null) {
                 track.counted = true
                 app.stats.recordVisit()
             }
-            if (lidOpen && !track.flagged && track.name != null && !app.gallery.authorized(track.name!!)) {
+
+            // Com a tampa aberta por padrão, o erro não é "abriu por um frame":
+            // é ficar aberta 1 s ou mais com uma gata bloqueada na frente.
+            val blocked = track.name != null && !app.gallery.authorized(track.name!!)
+            if (!blocked) {
+                track.blockedSince = 0L
+                continue
+            }
+            if (track.blockedSince == 0L) track.blockedSince = now
+            if (lidOpen && !track.flagged && now - track.blockedSince >= Config.FALSE_OPEN_MS) {
                 track.flagged = true
                 app.stats.recordFalseOpen()
             }

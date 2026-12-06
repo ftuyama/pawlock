@@ -18,6 +18,9 @@ class Track(val id: Long) {
     var ambiguous: Boolean = false
     var counted: Boolean = false
     var flagged: Boolean = false
+
+    /** Quando este rastro foi reconhecido como bloqueado. 0 = não está bloqueado. */
+    var blockedSince: Long = 0L
     val crops = ArrayDeque<Bitmap>()
 }
 

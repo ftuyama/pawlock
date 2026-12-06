@@ -36,23 +36,36 @@ Reconhecer = comparar o vetor do recorte com os exemplos da galeria
 (similaridade de cosseno, média dos 3 melhores). Nomear sempre adiciona
 exemplos; corrigir é tocar de novo e escolher outro nome.
 
-- Melhor similaridade < **0,70** → `?` (desconhecida, não abre).
-- Melhor e segunda melhor empatadas a menos de **0,05** → `?` (ambígua, não abre).
+- Melhor similaridade < **0,70** → `?` (desconhecida).
+- Melhor e segunda melhor empatadas a menos de **0,05** → `?` (ambígua).
 - Exemplo novo entra na galeria só quando você nomeia. O dataset cresce usando
   o app, não antes dele.
 
 ## Decisão
 
-- Abre só com uma gata **autorizada** reconhecida na frente da tigela.
-- Qualquer outra coisa (`?`, Ferinha, ambígua) → não abre, e fecha se estiver
-  aberto.
-- A cada 1 s o app renova a concessão enquanto a condição vale. Sem concessão
-  por 3 s, o ESP32 fecha sozinho.
+- A tampa fica **aberta por padrão**. Tetef e Tess comem sem esperar
+  reconhecimento.
+- Fecha quando reconhece uma gata **bloqueada** (Ferinha) na frente da tigela.
+- Gata desconhecida (`?`) **não** fecha. É a troca aceita: menos fome para as
+  autorizadas, e a Ferinha come sempre que o app não a reconhecer.
+- A cada 1 s o app renova a concessão enquanto quer aberto. Sem concessão por
+  3 s, o ESP32 fecha sozinho — app caído deixa a tampa fechada, não aberta.
+
+## O custo do aberto por padrão
+
+O sistema deixou de ser "prova de falha" para ser "detector". Antes, não
+reconhecer a Ferinha não abria nada. Agora, não reconhecer a Ferinha é o mesmo
+que não haver Ferinha.
+
+Isso só se sustenta se a taxa de erro dela for baixa e medida. É o que o
+contador `abriria p/ errada` mede — e é o critério de pronto em `PENDENTE.md`.
 
 ## Segurança
 
-- Fechado por padrão. Abrir exige concessão do celular (TTL 3 s, renovada a
-  cada 1 s).
+- Aberto por padrão, por decisão de produto. Quem quiser o contrário troca a
+  linha da decisão em `MainActivity` (ficou no histórico do git).
+- A concessão do celular (TTL 3 s, renovada a cada 1 s) mantém aberto; sem ela
+  o ESP32 fecha.
 - Fechamento em ~4 s; o celular analisa a 10 fps e aborta se aparecer gato.
 - Se o celular cair, a concessão vence em 3 s e a tampa fecha em ~7 s, com
   buzzer. Garantia de tampa fechada em ≤ 12 s.

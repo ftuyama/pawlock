@@ -1,7 +1,20 @@
 # Pendente
 
 Estado em 06/12: app roda no S9 (SM-G9600), detecta gato, nomeia e reconhece.
-Bancada de avaliação pronta. Nada do que segue foi feito ainda.
+Bancada de avaliação pronta. Tampa **aberta por padrão** (decisão de 06/12).
+
+## A decisão do aberto por padrão
+
+A tampa só fecha quando reconhece uma gata bloqueada. Isso troca a natureza do
+sistema: antes, não reconhecer a Ferinha não abria nada; agora, não reconhecer
+ela é o mesmo que não haver ela.
+
+- [ ] Medir a taxa de erro dela com a câmera fixa, antes de confiar
+- [ ] Se passar de 1%, voltar ao fechado por padrão (a linha antiga está no
+      histórico do git, commit anterior ao `04f055e`)
+
+Consequência nos contadores: `abriria p/ errada` agora só conta quando a tampa
+fica **1 s ou mais** aberta com gata bloqueada na frente. Antes contava um frame.
 
 ## Agora — bloqueado por dados
 
@@ -22,11 +35,9 @@ saber se o layout de cor separa as três ou se deixa todas parecidas.
    `MATCH_SCORE`.
 2. **Lógica de decisão** (não depende de dados, fecha o buraco de segurança):
    - zona da tigela calibrada uma vez
-   - abre só com autorizada sozinha na zona
-   - qualquer rastro desconhecido/ambíguo na zona → fechado
-   - Ferinha vista → trava de 5 s
-   - dois gatos na zona → fechado
-   - voto temporal: abre com 5 de 8 leituras concordando; Ferinha fecha em 1
+   - Ferinha na zona → fecha e trava 5 s, mesmo depois que ela sai
+   - voto temporal: fecha com 5 de 8 leituras concordando; abre em 1 (com o
+     aberto por padrão, fechar precisa de evidência firme)
 3. **Presença independente do detector** — diferença contra quadro de fundo na
    zona. Detecta bicho mesmo quando o COCO falha (gato de cabeça baixa).
 4. **Softmax assimétrico** — substitui o kNN; erro Ferinha→autorizada pesa 10×.

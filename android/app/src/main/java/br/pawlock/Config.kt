@@ -39,6 +39,9 @@ object Config {
     /** Teste de bancada: quanto tempo o botão segura a tampa aberta. */
     const val MANUAL_MS = 60_000L
 
+    /** Tampa aberta com gata bloqueada por esse tempo conta como falso-positivo. */
+    const val FALSE_OPEN_MS = 1000L
+
     /** Tela cheia + modo quiosque quando o S9 é device owner (ver README). */
     const val KIOSK = true
 }
