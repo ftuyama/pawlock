@@ -14,6 +14,7 @@ Tetef e da Tess.
 - [`docs/BOM.md`](docs/BOM.md) — o que comprar
 - [`android/`](android/README.md) — app do S9 (detecta, nomeia, reconhece)
 - [`esp32/`](esp32/README.md) — firmware (estado, servo, concessão)
+- [`PENDENTE.md`](PENDENTE.md) — o que falta e como medir
 - [`AGENTS.md`](AGENTS.md) — regras para mexer no código
 
 ## Status
